@@ -105,7 +105,8 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .agente { background: none; box-shadow: none; padding: 0; }
 .agente legend, .alvos legend, .campos label { margin-bottom: var(--spacing-3); font-size: 15px; font-weight: 500; color: var(--color-ink); }
 
-/* Demonstração: os mesmos bytes mudam de lugar entre as três etapas */
+/* Demonstração: os mesmos bytes mudam de lugar entre as três etapas.
+   Com JavaScript vale data-etapa (muda dentro da transição); sem ele, o próprio rádio. */
 .palco { position: relative; height: 424px; margin-top: var(--spacing-4); }
 .il { list-style: none; padding: 0; }
 .il .by { color: var(--color-ink); white-space: nowrap; }
@@ -115,18 +116,18 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .il li:last-child { border-bottom: 0; }
 .il .by { font-size: 15px; }
 .resposta { display: none; }
-.raio:has([value=bytes]:checked) .il, .raio:has([value=resposta]:checked) .il { display: flex; flex-wrap: wrap; }
-.raio:has([value=bytes]:checked) :is(.op, .le), .raio:has([value=resposta]:checked) :is(.op, .le) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.raio:has([value=bytes]:checked) .il { gap: 20px 32px; height: 100%; align-content: center; }
-.raio:has([value=bytes]:checked) .il li { display: block; height: auto; border: 0; }
-.raio:has([value=bytes]:checked) .by { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.25; color: var(--color-muted); }
-.raio:has([value=resposta]:checked) .il { gap: 8px; }
-.raio:has([value=resposta]:checked) .il li { display: block; height: auto; border: 0; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--color-surface); }
-.raio:has([value=resposta]:checked) .il li:not(.prova) .by { color: var(--color-muted); }
-.raio:has([value=resposta]:checked) .il .prova { background: var(--color-accent-dim); }
-.raio:has([value=resposta]:checked) .il .prova .by { color: var(--color-accent); }
-.raio:has([value=resposta]:checked) .palco { display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-6); }
-.raio:has([value=resposta]:checked) .resposta { display: block; }
+.raio:is([data-etapa=bytes], :not([data-etapa]):has([value=bytes]:checked)) .il, .raio:is([data-etapa=resposta], :not([data-etapa]):has([value=resposta]:checked)) .il { display: flex; flex-wrap: wrap; }
+.raio:is([data-etapa=bytes], :not([data-etapa]):has([value=bytes]:checked)) :is(.op, .le), .raio:is([data-etapa=resposta], :not([data-etapa]):has([value=resposta]:checked)) :is(.op, .le) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.raio:is([data-etapa=bytes], :not([data-etapa]):has([value=bytes]:checked)) .il { gap: 20px 32px; height: 100%; align-content: center; }
+.raio:is([data-etapa=bytes], :not([data-etapa]):has([value=bytes]:checked)) .il li { display: block; height: auto; border: 0; }
+.raio:is([data-etapa=bytes], :not([data-etapa]):has([value=bytes]:checked)) .by { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.25; color: var(--color-muted); }
+.raio:is([data-etapa=resposta], :not([data-etapa]):has([value=resposta]:checked)) .il { gap: 8px; }
+.raio:is([data-etapa=resposta], :not([data-etapa]):has([value=resposta]:checked)) .il li { display: block; height: auto; border: 0; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--color-surface); }
+.raio:is([data-etapa=resposta], :not([data-etapa]):has([value=resposta]:checked)) .il li:not(.prova) .by { color: var(--color-muted); }
+.raio:is([data-etapa=resposta], :not([data-etapa]):has([value=resposta]:checked)) .il .prova { background: var(--color-accent-dim); }
+.raio:is([data-etapa=resposta], :not([data-etapa]):has([value=resposta]:checked)) .il .prova .by { color: var(--color-accent); }
+.raio:is([data-etapa=resposta], :not([data-etapa]):has([value=resposta]:checked)) .palco { display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-6); }
+.raio:is([data-etapa=resposta], :not([data-etapa]):has([value=resposta]:checked)) .resposta { display: block; }
 .resposta p:first-child { font-size: 32px; line-height: 1.35; letter-spacing: var(--tracking-tight); text-wrap: pretty; }
 .resposta .pv { margin-top: var(--spacing-3); color: var(--color-muted); font-size: 14px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -206,7 +207,7 @@ details code { color: var(--color-ink); font-size: .92em; }
   .il .by { grid-row: span 2; font-size: 14px; }
   .il .op { font-size: 12px; line-height: 1.3; }
   .il .le { font-size: 14px; line-height: 1.3; }
-  .raio:has([value=bytes]:checked) .il { gap: 14px 24px; }
+  .raio:is([data-etapa=bytes], :not([data-etapa]):has([value=bytes]:checked)) .il { gap: 14px 24px; }
   .resposta p:first-child { font-size: 22px; }
   .raio .seg span { padding: 0 var(--spacing-2); }
   .linha { flex-wrap: wrap; padding-top: var(--spacing-3); }

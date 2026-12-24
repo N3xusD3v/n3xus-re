@@ -62,29 +62,19 @@ $('#pedir').addEventListener('input', pedido);
 pedido();
 
 // Demonstração: roda uma vez sozinha e para assim que a pessoa mexe.
+// O rádio muda na hora; o desenho (data-etapa) muda dentro da transição e lê sempre o valor mais recente.
 const raio = $('.raio');
-const etapas = [...raio.querySelectorAll('input')];
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const trocar = (i) => {
-  const muda = () => { etapas[i].checked = true; };
-  if (document.startViewTransition && !calmo) document.startViewTransition(muda); else muda();
-};
+const desenhar = () => { raio.dataset.etapa = marcado('etapa'); };
+const animar = () => { if (document.startViewTransition && !calmo) document.startViewTransition(desenhar); else desenhar(); };
+const ir = (etapa) => { raio.querySelector(`[value=${etapa}]`).checked = true; animar(); };
 let fila = [];
 const parar = () => { fila.forEach(clearTimeout); fila = []; };
 if (!calmo) {
-  etapas[0].checked = true;
-  fila = [setTimeout(() => trocar(1), 1400), setTimeout(() => trocar(2), 4200)];
+  raio.querySelector('[value=bytes]').checked = true;
+  fila = [setTimeout(ir, 1400, 'instrucoes'), setTimeout(ir, 4200, 'resposta')];
 }
+desenhar();
 raio.addEventListener('pointerdown', parar);
 raio.addEventListener('focusin', parar);
-// No clique o navegador já marcou a etapa nova: volta à anterior para a transição ter de onde sair.
-let atual = () => etapas.findIndex((e) => e.checked);
-let antes = atual();
-raio.addEventListener('pointerdown', () => { antes = atual(); });
-raio.addEventListener('keydown', () => { antes = atual(); });
-raio.addEventListener('change', () => {
-  const nova = atual();
-  if (calmo || !document.startViewTransition || antes === nova) return;
-  etapas[antes].checked = true;
-  trocar(nova);
-});
+raio.addEventListener('change', () => { parar(); animar(); });
