@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REA na N3XUS: engenharia reversa com o seu agente</title>
+<meta name="description" content="Como instalar e usar o REA na equipe N3XUS para entender aplicativos, mods e binários com o Codex ou o Claude Code.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08090A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/mona-sans-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="bar">
+<a class="marca" href="/"><img src="/favicon.svg" width="32" height="32" alt=""><span>N3XUS <span class="sub">REA</span></span><span class="sr-only">, início</span></a>
+<nav aria-label="Nesta página"><a href="#instalar">Instalar</a><a href="#pedir">Montar pedido</a><a href="#problemas">Problemas</a></nav>
+<a class="central" href="https://hub.n3xus.dev">Central</a>
+</div></header>
+
+<main id="conteudo" tabindex="-1">
+<section class="abre">
+<div>
+<h1>Entenda como um programa funciona por dentro.</h1>
+<p class="sub1">O REA dá ao Codex ou ao Claude Code as ferramentas para abrir um mod, um aplicativo ou um binário e explicar o que ele faz, com provas.</p>
+<p class="acoes"><a class="bt forte" href="#instalar">Instalar</a><a class="bt" href="#pedir">Montar um pedido</a></p>
+</div>
+<div class="raio">
+<fieldset class="seg"><legend class="sr-only">Etapa da demonstração</legend>
+<label><input type="radio" name="etapa" value="bytes"><span>Arquivo</span></label>
+<label><input type="radio" name="etapa" value="instrucoes" checked><span>REA lê</span></label>
+<label><input type="radio" name="etapa" value="resposta"><span>Agente explica</span></label>
+</fieldset>
+<div class="palco">
+<ol class="il" aria-label="Bytes do método e o que cada um faz">
+<li><code class="by">36</code><code class="op">cabeçalho</code><span class="le">avisa: 13 bytes de código</span></li>
+<li><code class="by">03</code><code class="op">ldarg.1</code><span class="le">lê se é criança</span></li>
+<li class="prova"><code class="by">2D 02</code><code class="op">brtrue.s</code><span class="le">se for, pula 2 bytes</span></li>
+<li><code class="by">02</code><code class="op">ldarg.0</code><span class="le">lê o tamanho</span></li>
+<li><code class="by">2A</code><code class="op">ret</code><span class="le">devolve sem mudar</span></li>
+<li><code class="by">02</code><code class="op">ldarg.0</code><span class="le">lê o tamanho</span></li>
+<li class="prova"><code class="by">22 00 00 00 3F</code><code class="op">ldc.r4</code><span class="le">carrega 0,5</span></li>
+<li class="prova"><code class="by">5A</code><code class="op">mul</code><span class="le">multiplica os dois</span></li>
+<li><code class="by">2A</code><code class="op">ret</code><span class="le">devolve a metade</span></li>
+</ol>
+<div class="resposta"><p>Se o personagem for criança, o corpo fica com metade do tamanho. Se não for, nada muda.</p><p class="pv">As provas são os trechos em verde.</p></div>
+</div>
+<p class="legenda">Exemplo: um método .NET com 13 bytes de código, do tipo que existe em mods de jogos.</p>
+</div>
+</section>
+
+<section id="instalar" aria-labelledby="t-instalar">
+<h2 id="t-instalar">Instalar</h2>
+<div class="duas">
+<div>
+<fieldset class="seg agente" hidden><legend>Qual agente você usa?</legend>
+<label><input type="radio" name="agente" value="codex"><span>Codex</span></label>
+<label><input type="radio" name="agente" value="claude_code"><span>Claude Code</span></label>
+<label><input type="radio" name="agente" value="cursor"><span>Cursor</span></label>
+<label><input type="radio" name="agente" value="" checked><span>Outro</span></label>
+</fieldset>
+<div class="linha"><code id="c-setup">npx rea-agents@latest setup</code><button class="copiar forte" type="button" data-copia="c-setup" aria-label="Copiar o comando de instalação" hidden>Copiar</button></div>
+<p class="legenda">Precisa do Node.js 22.23.4, 24.22.1 ou 26.12.1, ou de uma versão mais nova da mesma linha. Para atualizar, rode o mesmo comando.</p>
+</div>
+<ol class="passos">
+<li><h3>Confira e aprove</h3><p>O comando mostra cada arquivo que vai mudar antes de gravar.</p></li>
+<li><h3>Reinicie o agente</h3><p>O Claude Desktop precisa estar fechado por completo antes da aprovação.</p></li>
+<li><h3>Veja se deu certo</h3><p class="mini"><code id="c-doctor">npx rea-agents@latest doctor</code><button class="copiar" type="button" data-copia="c-doctor" aria-label="Copiar o comando de verificação" hidden>Copiar</button></p></li>
+</ol>
+</div>
+</section>
+
+<section id="pedir" aria-labelledby="t-pedir">
+<h2 id="t-pedir">Montar um pedido</h2>
+<div class="duas montar">
+<div>
+<fieldset class="alvos"><legend>O que você quer analisar?</legend>
+<label><input type="radio" name="alvo" value="dotnet" checked><span class="nm">DLL ou EXE em .NET</span><span class="ex">Mods de RimWorld e de jogos em Unity (Mono)</span><span class="pr ok">Basta o REA</span></label>
+<label><input type="radio" name="alvo" value="js"><span class="nm">JavaScript ou Electron</span><span class="ex">Pasta do aplicativo ou arquivo ASAR</span><span class="pr ok">Basta o REA</span></label>
+<label><input type="radio" name="alvo" value="nativo"><span class="nm">Binário nativo</span><span class="ex">Programas em C, C++ ou Rust. No Windows, o Ghidra é experimental</span><span class="pr">Precisa de Ghidra ou IDA</span></label>
+<label><input type="radio" name="alvo" value="apk"><span class="nm">APK de Android</span><span class="ex">Manifesto, classes e métodos</span><span class="pr">Precisa de JADX e JDK</span></label>
+<label><input type="radio" name="alvo" value="firmware"><span class="nm">Firmware</span><span class="ex">Regiões e arquivos extraídos</span><span class="pr">Precisa de Linux com Binwalk ou Unblob</span></label>
+</fieldset>
+<p class="legenda">Outros formatos estão na <a class="lk" href="https://github.com/morluto/rea/blob/main/docs/reference/supported-targets.md">lista do projeto</a>, em inglês.</p>
+</div>
+<div class="saida">
+<div class="campos" hidden>
+<label for="f-arq">Caminho da cópia</label><input id="f-arq" type="text" autocomplete="off" spellcheck="false" aria-describedby="d-arq">
+<p id="d-arq" class="dica">Trabalhe sempre em uma cópia, nunca no original.</p>
+<label for="f-que">O que você quer entender</label><input id="f-que" type="text" autocomplete="off" aria-describedby="d-que">
+<p id="d-que" class="dica">Exemplo: como o tamanho do corpo é calculado</p>
+</div>
+<div class="prompt">
+<p id="c-prompt">Use o REA para analisar [caminho da cópia], só leitura e sem executar o programa. Use a análise .NET do próprio REA, sem o Ghidra. Quero entender [o que você quer entender]. Mostre as partes do código envolvidas, a prova de cada conclusão e o que não deu para confirmar. Salve o relatório em analise.md.</p>
+<button class="copiar forte" type="button" data-copia="c-prompt" aria-label="Copiar o pedido" hidden>Copiar pedido</button>
+</div>
+<p class="legenda">Use só em software seu ou que você tem autorização para examinar. O REA não é para burlar licença, DRM ou anticheat, nem para criar trapaça. <a class="lk" href="https://github.com/morluto/rea/blob/main/DISCLAIMER.md">Termos de uso</a></p>
+</div>
+</div>
+</section>
+
+<section id="problemas" aria-labelledby="t-problemas">
+<h2 id="t-problemas">Se algo travar</h2>
+<div class="duvidas">
+<details name="duvida"><summary>O Ghidra recusou a DLL</summary><p>A DLL deve ser .NET, e o Ghidra é para código nativo. Peça ao agente para usar a análise .NET do próprio REA, que não depende do Ghidra.</p></details>
+<details name="duvida"><summary>O agente não encontra o REA</summary><p>Reinicie o agente. Se continuar, rode <code>npx rea-agents@latest doctor</code> e veja qual item falhou.</p></details>
+<details name="duvida"><summary>O arquivo sai do meu computador?</summary><p>O REA analisa no seu computador, mas o agente lê os resultados. Trechos de código e textos encontrados vão para o serviço de IA que você usa. Não analise assim arquivos com senha, chave ou dado pessoal.</p></details>
+<details name="duvida"><summary>Meu Windows é ARM</summary><p>Instale o Node.js x64. O auxiliar do REA para Windows não funciona com o Node.js ARM.</p></details>
+</div>
+</section>
+
+</main>
+
+<footer class="rodape">
+<p>O REA é um projeto aberto de <a class="lk" href="https://github.com/morluto/rea">morluto</a>, com <a class="lk" href="/licencas/rea-MIT.txt">licença MIT</a>. Esta página é da N3XUS e não é o site oficial.</p>
+<p><a class="lk" href="https://rea.tools/guides/">Guias oficiais</a> <a class="lk" href="https://github.com/N3xusD3v/n3xus-re">Nosso repositório</a></p>
+</footer>
+<p id="aviso" class="sr-only" role="status"></p>
+</body>
+</html>
